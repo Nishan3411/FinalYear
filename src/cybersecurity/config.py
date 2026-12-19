@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from src.explore_dataset import get_project_root
+from src.common.file_io import get_project_root
 
 
 PROJECT_NAME = "CyberVerify AI"

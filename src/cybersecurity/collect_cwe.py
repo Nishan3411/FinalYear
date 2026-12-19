@@ -23,7 +23,7 @@ from src.cybersecurity.io_utils import (
     safe_extract_zip,
     utc_now_iso,
 )
-from src.preprocessing.text_utils import write_json
+from src.common.text_utils import write_json
 
 
 def _strip_xml_ns(tag: str) -> str:

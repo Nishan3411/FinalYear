@@ -19,7 +19,7 @@ from src.cybersecurity.config import (
     CyberPaths,
 )
 from src.cybersecurity.io_utils import utc_now_iso
-from src.preprocessing.text_utils import (
+from src.common.text_utils import (
     build_searchable_text,
     normalize_scientific_text,
     write_json,

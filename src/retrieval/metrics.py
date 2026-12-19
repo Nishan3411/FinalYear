@@ -8,17 +8,17 @@ relevant document within the top-K ranking.
 from __future__ import annotations
 
 import math
-from typing import Any, Iterable, Sequence
+from typing import Any, Hashable, Iterable, Sequence
 
 
 DEFAULT_K_VALUES: tuple[int, ...] = (1, 3, 5, 10, 20)
 
 
 def _validate_inputs(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
-) -> tuple[list[int], set[int]]:
+) -> tuple[list[Hashable], set[Hashable]]:
     """Validate metric inputs and convert `relevant_ids` into a set."""
     if isinstance(k, bool) or not isinstance(k, int) or k <= 0:
         raise ValueError(f"'k' must be a positive integer, got {k!r}")
@@ -30,13 +30,13 @@ def _validate_inputs(
     return list(retrieved_ids[:k]), relevant_set
 
 
-def _binary_relevance_flags(top_k_ids: Sequence[int], relevant_set: set[int]) -> list[int]:
+def _binary_relevance_flags(top_k_ids: Sequence[Hashable], relevant_set: set[Hashable]) -> list[int]:
     """Convert top-K retrieved doc IDs into binary relevance flags (0 or 1).
 
     Duplicate retrieved document IDs receive 1 only at their earliest rank so
     a retriever cannot inflate scores by repeating the same relevant document.
     """
-    seen: set[int] = set()
+    seen: set[Hashable] = set()
     flags: list[int] = []
     for doc_id in top_k_ids:
         if doc_id in relevant_set and doc_id not in seen:
@@ -48,8 +48,8 @@ def _binary_relevance_flags(top_k_ids: Sequence[int], relevant_set: set[int]) ->
 
 
 def precision_at_k(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
 ) -> float:
     """Compute Precision@K.
@@ -67,8 +67,8 @@ def precision_at_k(
 
 
 def recall_at_k(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
 ) -> float:
     """Compute Recall@K.
@@ -86,8 +86,8 @@ def recall_at_k(
 
 
 def hit_rate_at_k(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
 ) -> float:
     """Compute Hit Rate@K (binary success at cutoff K).
@@ -106,8 +106,8 @@ def hit_rate_at_k(
 
 
 def reciprocal_rank_at_k(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
 ) -> float:
     """Compute Reciprocal Rank@K (single-query component of MRR@K).
@@ -129,8 +129,8 @@ def reciprocal_rank_at_k(
 
 
 def average_precision_at_k(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
 ) -> float:
     """Compute Average Precision@K (single-query component of MAP@K).
@@ -158,8 +158,8 @@ def average_precision_at_k(
 
 
 def ndcg_at_k(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
     k: int,
 ) -> float:
     """Compute Normalized Discounted Cumulative Gain (NDCG@K) with binary relevance.
@@ -188,9 +188,9 @@ def ndcg_at_k(
 
 
 def compute_query_metrics(
-    retrieved_ids: Sequence[int],
-    relevant_ids: Iterable[int],
-    k_values: Sequence[int] = DEFAULT_K_VALUES,
+    retrieved_ids: Sequence[Hashable],
+    relevant_ids: Iterable[Hashable],
+    k_values: Sequence[Hashable] = DEFAULT_K_VALUES,
 ) -> dict[int, dict[str, float]]:
     """Compute all retrieval metrics across requested K cutoffs for one query."""
     metrics_by_k: dict[int, dict[str, float]] = {}
@@ -208,7 +208,7 @@ def compute_query_metrics(
 
 def evaluate_retrieval_predictions(
     query_records: Sequence[dict[str, Any]],
-    k_values: Sequence[int] = DEFAULT_K_VALUES,
+    k_values: Sequence[Hashable] = DEFAULT_K_VALUES,
 ) -> dict[str, Any]:
     """Compute macro-averaged and per-query retrieval metrics.
 

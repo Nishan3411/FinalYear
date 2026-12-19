@@ -1,1 +1,1 @@
-"""Top-level package for the Scientific Claim Verification project."""
+"""Top-level package for the CyberVerify AI cybersecurity claim verification project."""

@@ -1,4 +1,4 @@
-"""BM25 lexical evidence retrieval modules for SciFact."""
+"""BM25 lexical evidence retrieval modules for the cybersecurity corpus."""
 
 from src.retrieval.bm25_retriever import BM25Retriever
 from src.retrieval.metrics import (

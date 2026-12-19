@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Any
 
 from src.cybersecurity.config import PROJECT_NAME, RESEARCH_TITLE, CyberPaths
-from src.explore_dataset import load_jsonl, print_section
-from src.preprocessing.text_utils import write_json
+from src.common.file_io import load_jsonl, print_section
+from src.common.text_utils import write_json
 
 
 REQUIRED_CORPUS_FIELDS: tuple[str, ...] = (

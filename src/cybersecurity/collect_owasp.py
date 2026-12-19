@@ -23,7 +23,7 @@ from src.cybersecurity.io_utils import (
     download_with_retries,
     utc_now_iso,
 )
-from src.preprocessing.text_utils import write_json
+from src.common.text_utils import write_json
 
 
 def resolve_owasp_commit(commit_sha: str | None = None) -> dict[str, str]:

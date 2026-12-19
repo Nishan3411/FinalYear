@@ -9,4 +9,5 @@ data/raw/
 data/processed/
 outputs/
 .ipynb_checkpoints/
-‹
+archive/scifact/data/
+archive/scifact/outputs/

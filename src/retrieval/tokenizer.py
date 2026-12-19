@@ -1,10 +1,9 @@
-"""Lightweight scientific text tokenizer for BM25 lexical retrieval.
+"""Lightweight technical text tokenizer for BM25 lexical retrieval.
 
 This tokenizer is intentionally conservative:
 - It applies identical normalization and tokenization to documents and queries.
-- It preserves scientific terms, numbers, units, negation words (such as
-  'not', 'no', 'without'), hyphenated biomedical terms, and Unicode symbols
-  such as Greek letters.
+- It preserves technical terms (CWE-89, TLS 1.3, SHA-256), numbers, negation words (such as
+  'not', 'no', 'without'), hyphenated terms, and Unicode symbols.
 - It avoids aggressive stemming or stop-word removal so negation and domain
   terminology remain intact.
 """
@@ -14,7 +13,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from src.preprocessing.text_utils import normalize_scientific_text
+from src.common.text_utils import normalize_scientific_text
 
 
 # Strip possessive endings ('s / ’s) so terms like "CD33's" match "CD33".
@@ -30,7 +29,7 @@ _SCIENTIFIC_TOKEN_PATTERN = re.compile(
 
 
 def tokenize_scientific_text(text: str) -> list[str]:
-    """Tokenize scientific text conservatively for BM25 indexing and search.
+    """Tokenize technical text conservatively for BM25 indexing and search.
 
     Args:
         text: Input document text or claim query.
