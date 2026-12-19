@@ -1,0 +1,17 @@
+{
+  "template_version": "1.0",
+  "instructions": "Replace placeholder values during manual human annotation against data/processed/cybersecurity/corpus.jsonl. Never mark reviewer_status='approved' without independent second-annotator verification.",
+  "record_template": {
+    "claim_id": "CV-CLAIM-XXXX",
+    "claim": "<Atomic cybersecurity claim to verify>",
+    "category": "<Cybersecurity category, e.g., SQL Injection>",
+    "label": null,
+    "evidence_doc_ids": [],
+    "evidence_passage_ids": [],
+    "evidence_text": [],
+    "source_urls": [],
+    "annotation_rationale": "<Explain why the cited corpus passages support/refute the claim, or why the collected corpus lacks sufficient information for NOT_ENOUGH_INFO>",
+    "annotation_status": "unverified_candidate",
+    "reviewer_status": "pending_human_review"
+  }
+}

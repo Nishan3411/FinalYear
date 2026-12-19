@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberVerify AI Claim Verification Benchmark Schema",
+  "description": "Custom evidence-based cybersecurity claim verification annotation schema. Labels are verified by human experts relative to the collected CyberVerify AI corpus (OWASP Cheat Sheet Series + MITRE CWE).",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "claim",
+    "category",
+    "label",
+    "evidence_doc_ids",
+    "evidence_passage_ids",
+    "evidence_text",
+    "source_urls",
+    "annotation_rationale",
+    "annotation_status",
+    "reviewer_status"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "description": "Unique deterministic claim identifier (e.g., CV-CLAIM-0001)."
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Atomic natural-language cybersecurity claim to be verified against the evidence corpus."
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary cybersecurity domain category aligned with corpus categories."
+    },
+    "label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "SUPPORTS",
+        "REFUTES",
+        "NOT_ENOUGH_INFO",
+        null
+      ],
+      "description": "Verification verdict relative to the collected evidence corpus. Must be null until human annotation is completed."
+    },
+    "evidence_doc_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of parent_doc_id values (e.g., owasp::SQL_Injection_Prevention_Cheat_Sheet or cwe::CWE-89) supporting or refuting the claim. Empty for NOT_ENOUGH_INFO or unverified candidates."
+    },
+    "evidence_passage_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of passage-level doc_id values from data/processed/cybersecurity/corpus.jsonl providing exact rationale text."
+    },
+    "evidence_text": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Exact normalized_text snippets copied from the cited evidence_passage_ids."
+    },
+    "source_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Canonical OWASP Cheat Sheet Series or MITRE CWE URLs corresponding to the cited evidence."
+    },
+    "annotation_rationale": {
+      "type": "string",
+      "description": "Human annotator explanation connecting the claim to the cited evidence passages (or explaining why the collected corpus lacks sufficient evidence for NOT_ENOUGH_INFO)."
+    },
+    "annotation_status": {
+      "type": "string",
+      "enum": [
+        "unverified_candidate",
+        "annotated_draft",
+        "annotated_complete"
+      ],
+      "description": "Workflow state of primary human annotation."
+    },
+    "reviewer_status": {
+      "type": "string",
+      "enum": [
+        "pending_human_review",
+        "needs_revision",
+        "approved"
+      ],
+      "description": "Independent secondary reviewer adjudication state."
+    },
+    "split_group_id": {
+      "type": "string",
+      "description": "Optional grouping key (topic/cluster/paraphrase family) used to keep related claims in the same train/dev/test split."
+    }
+  },
+  "label_definitions": {
+    "SUPPORTS": "One or more passages in the collected corpus explicitly confirm the claim without requiring unstated assumptions.",
+    "REFUTES": "One or more passages in the collected corpus directly contradict the claim.",
+    "NOT_ENOUGH_INFO": "Defined strictly relative to the collected CyberVerify AI evidence corpus (OWASP Cheat Sheet Series + MITRE CWE v5.0): the collected corpus does not contain sufficient evidence to confirm or refute the claim. This does NOT assert that the claim is universally unverifiable outside this corpus."
+  }
+}

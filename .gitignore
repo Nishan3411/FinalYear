@@ -6,8 +6,17 @@ __pycache__/
 .env
 models/
 data/raw/
-data/processed/
-outputs/
+data/processed/*
+!data/processed/cybersecurity/
+data/processed/cybersecurity/*
+# Hand-written benchmark files (tracked)
+!data/processed/cybersecurity/benchmark_schema.json
+!data/processed/cybersecurity/annotation_template.json
+!data/processed/cybersecurity/candidate_claims_unverified.jsonl
+outputs/*
+!outputs/cybersecurity/
+outputs/cybersecurity/*
+!outputs/cybersecurity/benchmark_plan.md
 .ipynb_checkpoints/
 archive/scifact/data/
 archive/scifact/outputs/
