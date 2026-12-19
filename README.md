@@ -79,6 +79,29 @@ for hit in retriever.search("parameterized queries prevent SQL injection", top_k
 
 BM25 scores measure keyword overlap only. A high score does not mean the passage supports or refutes the claim.
 
+## Labelling claims
+
+A local web app for writing and labelling benchmark claims:
+
+```bash
+streamlit run app/annotate.py
+```
+
+1. Write one atomic claim and pick its category. Optionally set a split group, so related claims (paraphrases, negations, the same CWE rule) stay in the same train/dev/test split.
+2. Search the corpus. Leave the query empty to search with the claim text, and also try other wordings (synonyms, CWE numbers, the opposite claim).
+3. Tick **Use as evidence** on the passages that support or refute the claim.
+4. Choose a label, write the rationale, and save it as a draft or as complete.
+
+The 15 candidate claims can be loaded from the sidebar and labelled under their existing IDs. New claims get the next free `CV-CLAIM-NNNN` ID.
+
+Saved records go to `data/processed/cybersecurity/claims_annotated.jsonl`, which git tracks. They follow `benchmark_schema.json`, plus two audit fields: `search_queries` (every search run for the claim) and `annotated_at`. Evidence text is copied verbatim from the corpus. A record is refused if:
+
+- it is labelled SUPPORTS or REFUTES without evidence passages, or NOT_ENOUGH_INFO with them;
+- it is marked complete without a label or a rationale;
+- its claim text duplicates another claim.
+
+The tool never sets `reviewer_status` to `approved`; that step belongs to an independent second reviewer.
+
 ## Tests
 
 ```bash

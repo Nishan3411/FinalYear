@@ -13,6 +13,7 @@ data/processed/cybersecurity/*
 !data/processed/cybersecurity/benchmark_schema.json
 !data/processed/cybersecurity/annotation_template.json
 !data/processed/cybersecurity/candidate_claims_unverified.jsonl
+!data/processed/cybersecurity/claims_annotated.jsonl
 outputs/*
 !outputs/cybersecurity/
 outputs/cybersecurity/*
